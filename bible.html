@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daidara's Online Bible — King James Version (KJV)</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0b0d;
+      color: #e0c97d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+      background-image: radial-gradient(circle at top center, rgba(255, 215, 0, 0.07), transparent 70%);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #d4af37;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #aaa;
+      font-size: 1rem;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 50px 14px 20px;
+      border: 2px solid #d4af37;
+      border-radius: 40px;
+      background: transparent;
+      color: #f7e9b7;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      box-shadow: 0 0 10px #d4af37;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #d4af37;
+      font-size: 1.2rem;
+    }
+
+    .verse-container {
+      max-width: 800px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+      animation: fadeIn 0.7s ease;
+    }
+
+    .verse-container h2 {
+      font-family: 'Playfair Display', serif;
+      color: #ffda7b;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .verse-container p {
+      color: #f8f8f8;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: #fff;
+      font-size: 1.5rem;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      background-color: #1ebc59;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      .verse-container { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fa-solid fa-cross"></i> Daidara’s Online Bible</h1>
+    <p>King James Version (KJV) — “Thy word is a lamp unto my feet, and a light unto my path.”</p>
+  </header>
+
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search KJV verse (e.g. John 3:16)" />
+    <i class="fa-solid fa-search"></i>
+  </div>
+
+  <div class="verse-container" id="verseContainer">
+    <h2>John 3:16 (KJV)</h2>
+    <p>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</p>
+  </div>
+
+  <footer>
+    <p>© 2025 Adebisi Oluwadarasimi | King James Version (KJV)</p><br>
+    <a href="https://wa.me/2347040804868"><i class="fa-brands fa-whatsapp"></i> Message Web-Eng...</a>
+  </footer>
+
+  <!-- WhatsApp Contact Button -->
+  <a href="https://wa.me/2347040804868" target="_blank" class="whatsapp-btn" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const verseContainer = document.getElementById('verseContainer');
+
+    async function searchVerse(query) {
+      try {
+        // Force KJV version
+        const response = await fetch(`https://bible-api.com/${encodeURIComponent(query)}?translation=kjv`);
+        const data = await response.json();
+
+        if (data.text) {
+          verseContainer.innerHTML = `
+            <h2>${data.reference} (KJV)</h2>
+            <p>${data.text}</p>
+          `;
+        } else {
+          verseContainer.innerHTML = `<p>Verse not found. Try “John 1:1” or “Genesis 1:1”.</p>`;
+        }
+      } catch (error) {
+        verseContainer.innerHTML = `<p>Error fetching verse. Please check your internet connection.</p>`;
+      }
+    }
+
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const query = input.value.trim();
+        if (query) searchVerse(query);
+      }
+    });
+  </script>
+</body>
+</html>
